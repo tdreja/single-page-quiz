@@ -1,4 +1,4 @@
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, test } from 'vitest';
 import { Completion, recalculateCompletion } from './Completion';
 import { TeamColor } from '../game/team';
 

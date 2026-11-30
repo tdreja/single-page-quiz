@@ -43,6 +43,7 @@ let channelListener: ChannelListener = () => {
  */
 function App() {
     const [game, setGame] = useState<Game>(initialGame);
+    const [loaded, setLoaded] = useState<boolean>(false);
     const [tabType, setTabType] = useState<TabType>(TabType.SHARED);
     const [dialog, setDialog] = useState<Dialog | undefined>(undefined);
     const [editorSession, setEditorSession] = useState<EditorSession | null>(null);
@@ -99,9 +100,20 @@ function App() {
 
     // Load initial state of the game
     useEffect(() => {
-        // Game from Storage
-        const fromStorage = restoreGameFromStorage(game, [Changes.QUIZ_CONTENT, Changes.GAME_SETUP, Changes.CURRENT_ROUND]);
-        setGame(fromStorage);
+        // Game from Storage (IndexedDB is async)
+        let cancelled = false;
+        restoreGameFromStorage(game, [Changes.QUIZ_CONTENT, Changes.GAME_SETUP, Changes.CURRENT_ROUND])
+            .then((fromStorage) => {
+                if (!cancelled) {
+                    setGame(fromStorage);
+                }
+            })
+            .catch((e) => console.error('Could not load game from IndexedDB', e))
+            .finally(() => {
+                if (!cancelled) {
+                    setLoaded(true);
+                }
+            });
 
         // Settings from URL
         const newTabType = readSettingsFromLocation();
@@ -111,7 +123,16 @@ function App() {
         channel.removeEventListener('message', channelListener);
         channelListener = onChannelEvent;
         channel.addEventListener('message', channelListener);
+
+        return () => {
+            cancelled = true;
+        };
     }, []);
+
+    // Do not render (and thereby store) anything before the stored game was read, otherwise it could be overwritten
+    if (!loaded) {
+        return null;
+    }
 
     return (
         <GameContext.Provider value={game}>

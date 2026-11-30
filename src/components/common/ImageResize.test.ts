@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals';
+import { expect, test } from 'vitest';
 import { fitDimensions } from './ImageResize';
 
 test('Small images are kept', () => {

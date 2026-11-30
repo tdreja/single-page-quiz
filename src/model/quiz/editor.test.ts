@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from '@jest/globals';
+import { beforeEach, expect, test } from 'vitest';
 import { Game, GamePage, isGameInProgress } from '../game/game';
 import { newTestSetup, questionPoints, sectionId, teamBlue, playerBlueDuck } from '../../events/data.test';
 import {

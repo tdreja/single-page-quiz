@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from '@jest/globals';
+import { beforeEach, describe, expect, test } from 'vitest';
 import { ActionQuestion } from './action-question';
 import { emptyGame, Game, GameColumn, GameRound, RoundState } from '../game/game';
 import { Question } from './question';

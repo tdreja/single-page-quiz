@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from '@jest/globals';
+import { beforeEach, expect, test } from 'vitest';
 import { emptyGame, Game } from './game';
 import { Emoji, Player } from './player';
 import { Team, TeamColor } from './team';

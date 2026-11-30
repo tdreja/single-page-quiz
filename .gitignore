@@ -25,3 +25,4 @@ dist-ssr
 /.npmrc
 /example.yaml
 /example.json
+/.claude
