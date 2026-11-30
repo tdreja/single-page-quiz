@@ -4,7 +4,10 @@ This guide describes how to use the Single Page Quiz application and how to buil
 
 ## Usage
 
-Download the latest release from the [releases page](https://github.com/tdreja/single-page-quiz/releases) and open the `index.html` file in your web browser. 
+The latest version is available online at **[tdreja.github.io/single-page-quiz](https://tdreja.github.io/single-page-quiz/)**. It is deployed automatically from the `main` branch.
+All quiz data stays in your browser (IndexedDB), nothing is uploaded.
+
+Alternatively, download the latest release from the [releases page](https://github.com/tdreja/single-page-quiz/releases) and open the `index.html` file in your web browser. 
 The entire quiz runs locally in your browser and doesn't require an internet connection.
 
 Currently you have to supply your quiz as a YAML file (see Schema) and import it.
@@ -19,7 +22,10 @@ The overall application style is based upon [Bootstrap](https://getbootstrap.com
 
 # Single Page Quiz - Deutsch
 
-Um da Quiz zu nutzen, wird nur die aktuellste `index.html` Datei aus [Releases](https://github.com/tdreja/single-page-quiz/releases) benötigt.
+Die aktuellste Version läuft direkt online unter **[tdreja.github.io/single-page-quiz](https://tdreja.github.io/single-page-quiz/)** und wird automatisch aus dem `main` Branch veröffentlicht.
+Alle Quiz-Daten bleiben dabei im Browser (IndexedDB), es wird nichts hochgeladen.
+
+Alternativ wird nur die aktuellste `index.html` Datei aus [Releases](https://github.com/tdreja/single-page-quiz/releases) benötigt.
 
 Diese kann man einfach im Browser öffnen und dann läuft das Quiz komplett ohne Internetverbindung.
 
