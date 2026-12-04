@@ -534,6 +534,7 @@ body {
 
 .choice-tile {
     --bs-btn-bg: var(--app-paper);
+    --bs-btn-disabled-bg: var(--bs-btn-bg);
     --bs-btn-disabled-color: var(--app-ink);
     --bs-btn-border-radius: 18px;
     --bs-btn-padding-x: 1.375rem;
