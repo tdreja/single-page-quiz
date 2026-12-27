@@ -145,6 +145,11 @@ export const i18n_en: Labels = {
         [QuestionType.ACTION]: 'Action',
     },
     quiz: {
+        gamepadBuzzers: 'Gamepad buzzers',
+        gamepadHelp: 'Hold a button to highlight the gamepad. Choose a team and close this panel. Press again once the moderator activates the buzzer.',
+        gamepad: 'Gamepad',
+        unassigned: 'Unassigned',
+        gamepadsUnavailable: 'Gamepads are unavailable. Use the team buttons instead.',
         nextSelectingTeam: 'Next question gets picked by team:',
         columns: 'Categories',
         nextTeamHeader: 'Who\'s next?',

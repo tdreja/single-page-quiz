@@ -170,6 +170,11 @@ export const i18n_de: Labels = {
         [QuestionType.ACTION]: 'Aktion',
     },
     quiz: {
+        gamepadBuzzers: 'Gamepads als Buzzer',
+        gamepadHelp: 'Halte eine Taste gedrückt, um das Gamepad hervorzuheben. Wähle ein Team und klappe das Feld zu. Drücke erneut, sobald die Spielleitung den Buzzer freigibt.',
+        gamepad: 'Gamepad',
+        unassigned: 'Nicht zugeordnet',
+        gamepadsUnavailable: 'Gamepads sind nicht verfügbar. Nutze stattdessen die Team-Schaltflächen.',
         nextSelectingTeam: 'Nächste Frage wählt Team:',
         columns: 'Kategorien',
         nextTeamHeader: 'Wer ist dran?',
