@@ -148,6 +148,8 @@ export const i18n_en: Labels = {
         gamepadBuzzers: 'Gamepad buzzers',
         gamepadHelp: 'Hold a button to highlight the gamepad. Choose a team and close this panel. Press again once the moderator activates the buzzer.',
         gamepad: 'Gamepad',
+        gamepadHeld: 'Held',
+        gamepadReleased: 'Released',
         unassigned: 'Unassigned',
         gamepadsUnavailable: 'Gamepads are unavailable. Use the team buttons instead.',
         nextSelectingTeam: 'Next question gets picked by team:',

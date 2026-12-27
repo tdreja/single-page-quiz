@@ -1,22 +1,32 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useEffectEvent, useState } from 'react';
 import { GameContext, GameEventContext } from '../../components/common/GameContext';
 import { DialogContext } from '../../components/mode/DialogContext';
 import { I18N } from '../../i18n/I18N';
 import { sortTeamsByColor, TeamColor } from '../../model/game/team';
 import { Buzzer, sampleGamepads } from './Gamepads';
 
-export const GamepadBuzzers = () => {
+export function useGamepadBuzzers() {
     const game = useContext(GameContext);
     const onGameEvent = useContext(GameEventContext);
     const { dialog } = useContext(DialogContext);
-    const i18n = useContext(I18N);
-    const labels = i18n.quiz;
     const [open, setOpen] = useState(false);
     const [unavailable, setUnavailable] = useState(false);
     const [buzzers, setBuzzers] = useState<Buzzer[]>([]);
+    const polling = !unavailable && (open || buzzers.some((b) => b.team));
+
+    // Read the latest assignments without restarting the loop when another pad comes or goes.
+    const sample = useEffectEvent((pads: (Gamepad | null)[], ready: Set<number>) => {
+        const { buzzers: next, attempt } = sampleGamepads(pads, buzzers, game, ready, open);
+        if (next.length !== buzzers.length || next.some((b, i) => b !== buzzers[i])) {
+            setBuzzers(next);
+        }
+        if (attempt) {
+            onGameEvent(attempt);
+        }
+    });
 
     useEffect(() => {
-        if (unavailable || (!open && !buzzers.some((b) => b.team))) {
+        if (!polling) {
             return;
         }
         // Require a neutral sample on entry, after setup and when focus returns.
@@ -45,13 +55,7 @@ export const GamepadBuzzers = () => {
                 setBuzzers([]);
                 return;
             }
-            const { buzzers: next, attempt } = sampleGamepads(pads, buzzers, game, ready, open);
-            if (next.length !== buzzers.length || next.some((b, i) => b !== buzzers[i])) {
-                setBuzzers(next);
-            }
-            if (attempt) {
-                onGameEvent(attempt);
-            }
+            sample(pads, ready);
         };
         window.addEventListener('gamepaddisconnected', disconnect);
         window.addEventListener('blur', reset);
@@ -63,22 +67,34 @@ export const GamepadBuzzers = () => {
             window.removeEventListener('blur', reset);
             document.removeEventListener('visibilitychange', reset);
         };
-    }, [buzzers, open, unavailable, dialog, game, onGameEvent]);
+    }, [polling, open, dialog, game.page, game.round, game.round?.state, game.round?.question]);
+
+    function toggle(value: boolean) {
+        setOpen(value);
+        setUnavailable(false);
+    }
+
+    function assign(buzzer: Buzzer, color: TeamColor | '') {
+        const team = color ? game.teams.get(color) : undefined;
+        setBuzzers((old) => old.map((b) => b === buzzer ? { ...b, team } : b));
+    }
 
     const teams = Array.from(game.teams.values()).sort(sortTeamsByColor);
+    return { open, toggle, unavailable, buzzers, assign, teams };
+}
+
+export const GamepadBuzzers = () => {
+    const i18n = useContext(I18N);
+    const labels = i18n.quiz;
+    const { open, toggle, unavailable, buzzers, assign, teams } = useGamepadBuzzers();
+    const gamepadName = (index: number) => `${labels.gamepad} ${index + 1}`;
     return (
-        <details
-            className="mb-3"
-            onToggle={(event) => {
-                setOpen(event.currentTarget.open);
-                setUnavailable(false);
-            }}
-        >
+        <details className="mb-3" onToggle={(event) => toggle(event.currentTarget.open)}>
             <summary className="fw-bold">
                 {labels.gamepadBuzzers}
                 {!open && buzzers.map(({ index, team }) => team && (
                     <span key={index} className="badge text-bg-light ms-2">
-                        {`${labels.gamepad} ${index + 1} → ${i18n.teams[team.color]}`}
+                        {`${gamepadName(index)} → ${i18n.teams[team.color]}`}
                     </span>
                 ))}
             </summary>
@@ -87,17 +103,23 @@ export const GamepadBuzzers = () => {
                     {unavailable ? labels.gamepadsUnavailable : labels.gamepadHelp}
                     <div className="d-flex flex-wrap gap-3">
                         {buzzers.map((buzzer) => (
-                            <label key={buzzer.index} className="d-flex align-items-center gap-2 mt-2">
-                                <span className={`badge ${buzzer.pressed ? 'text-bg-success' : 'text-bg-secondary'}`}>
-                                    {`${labels.gamepad} ${buzzer.index + 1}`}
+                            <label key={buzzer.index} className="d-flex flex-wrap align-items-center gap-2 mt-2">
+                                <span
+                                    className={`badge ${buzzer.pressed ? 'text-bg-success' : 'text-bg-secondary'}`}
+                                    style={{ minWidth: '8.5em' }}
+                                    role="status"
+                                    aria-live="polite"
+                                    aria-atomic="true"
+                                >
+                                    {gamepadName(buzzer.index)}
+                                    {' '}
+                                    <span className="d-block mt-1">{buzzer.pressed ? labels.gamepadHeld : labels.gamepadReleased}</span>
                                 </span>
                                 <select
-                                    className="form-select"
+                                    className="form-select w-auto"
+                                    aria-label={gamepadName(buzzer.index)}
                                     value={buzzer.team?.color || ''}
-                                    onChange={(event) => {
-                                        const team = game.teams.get(event.target.value as TeamColor);
-                                        setBuzzers((old) => old.map((b) => b === buzzer ? { ...b, team } : b));
-                                    }}
+                                    onChange={(event) => assign(buzzer, event.target.value as TeamColor | '')}
                                 >
                                     <option value="">{labels.unassigned}</option>
                                     {teams.map((team) => (

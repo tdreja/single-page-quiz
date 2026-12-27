@@ -46,5 +46,11 @@ export function sampleGamepads(pads: readonly (Pad | null)[], previous: Buzzer[]
             buzzers.push({ index, id, team, pressed: setup && pressed });
         }
     }
+    // A pad can disappear from the snapshot before its disconnect event arrives.
+    for (const index of ready) {
+        if (!buzzers.some((b) => b.index === index)) {
+            ready.delete(index);
+        }
+    }
     return { buzzers, attempt };
 }

@@ -173,6 +173,8 @@ export const i18n_de: Labels = {
         gamepadBuzzers: 'Gamepads als Buzzer',
         gamepadHelp: 'Halte eine Taste gedrückt, um das Gamepad hervorzuheben. Wähle ein Team und klappe das Feld zu. Drücke erneut, sobald die Spielleitung den Buzzer freigibt.',
         gamepad: 'Gamepad',
+        gamepadHeld: 'Gedrückt',
+        gamepadReleased: 'Losgelassen',
         unassigned: 'Nicht zugeordnet',
         gamepadsUnavailable: 'Gamepads sind nicht verfügbar. Nutze stattdessen die Team-Schaltflächen.',
         nextSelectingTeam: 'Nächste Frage wählt Team:',

@@ -158,6 +158,8 @@ export interface QuizLabels {
     gamepadBuzzers: string,
     gamepadHelp: string,
     gamepad: string,
+    gamepadHeld: string,
+    gamepadReleased: string,
     unassigned: string,
     gamepadsUnavailable: string,
     nextSelectingTeam: string,
