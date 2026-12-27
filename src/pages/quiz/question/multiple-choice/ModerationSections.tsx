@@ -79,9 +79,8 @@ export const ModerationTeamCanAttempt = ({ round }: SidebarSectionProps & RoundP
                             <TeamColorButton
                                 key={`attempt-temp-${team}`}
                                 color={team}
-                                className="material-symbols-outlined"
                             >
-                                group
+                                {i18n.teams[team]}
                             </TeamColorButton>
                         ))
                 }

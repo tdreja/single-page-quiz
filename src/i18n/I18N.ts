@@ -155,6 +155,13 @@ export interface QuestionLabels {
  * Labels used in the quiz overview page.
 */
 export interface QuizLabels {
+    gamepadBuzzers: string,
+    gamepadHelp: string,
+    gamepad: string,
+    gamepadHeld: string,
+    gamepadReleased: string,
+    unassigned: string,
+    gamepadsUnavailable: string,
     nextSelectingTeam: string,
     columns: string,
     nextTeamHeader: string,
